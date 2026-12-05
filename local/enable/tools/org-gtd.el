@@ -29,26 +29,26 @@
              "n" #'org-gtd-show-all-next
              "s" #'org-gtd-reflect-stuck-projects))
   (:after-this
-   (:opt org-gtd-update-ack "4.0.0"
-        org-gtd-keyword-mapping '((todo . "TODO")
-                                  (next . "NEXT")
-                                  (wait . "WAIT")
-                                  (done . "DONE")
-                                  (canceled . "CNCL"))
-        org-gtd-save-after-organize t
-        org-gtd-clarify-display-helper-buffer t
-        org-gtd-archive-location nil
-        org-gtd-refile-to-any-target nil
-        org-gtd-refile-prompt-for-types '(single-action project-heading project-task
-                                                        calendar someday delegated
-                                                        tickler habit
-                                                        knowledge quick-action trash)
-        org-gtd-directory (:mkdir org-directory "roam" "gtd")))
+    (:opt org-gtd-update-ack "4.0.0"
+          org-gtd-keyword-mapping '((todo . "TODO")
+                                    (next . "NEXT")
+                                    (wait . "WAIT")
+                                    (done . "DONE")
+                                    (canceled . "CNCL"))
+          org-gtd-save-after-organize t
+          org-gtd-clarify-display-helper-buffer t
+          org-gtd-archive-location nil
+          org-gtd-refile-to-any-target nil
+          org-gtd-refile-prompt-for-types '(single-action project-heading project-task
+                                                          calendar someday delegated
+                                                          tickler habit
+                                                          knowledge quick-action trash)
+          org-gtd-directory (:mkdir org-directory "roam" "gtd"))
+
+    (:after 'org-agenda
+      (:prepend org-agenda-files org-gtd-directory)))
   (:safe-local 'org-gtd-keyword-mapping)
   (:advice-to #'org-gtd-id--generate :override #'org-id-new)
-  
-  (:after 'org-agenda
-    (:prepend org-agenda-files org-gtd-directory))
   
   (cfg org-gtd-projects
     (:after-this
