@@ -29,7 +29,13 @@ succeeds, else `store-install-fail' naming the step that failed."
 
   :then
   (store-install "git-gui"
-    :pacman '(:name "mingw-w64-x86_64-git-gui" :system windows))
+    :pacman '(:name "mingw-w64-x86_64-git-gui" :system windows)
+    :post-install
+    (lambda (ctx)
+      (when rps-system-wsl-p
+        (setenv "SSH_ASKPASS" "/usr/libexec/git-core/git-gui--askpass")
+        (setenv "SSH_ASKPASS_REQUIRE" "prefer"))
+      (store-install-ok ctx)))
 
   :then
   (store-install "git-credential-oauth"

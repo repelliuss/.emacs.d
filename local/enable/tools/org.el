@@ -8,6 +8,11 @@
   ;; :opt would also load org at startup.
   (setq org-directory (:mkdir rps-dir-home "org"))
   (:after-this
+    ;; Org main moved `org-archive-tag' to org-archive.el, but org-font-lock.el
+    ;; only forward-declares it, so `org-set-font-lock-defaults' signals a void
+    ;; variable for every `org-mode' buffer. Drop once upstream requires it.
+    (:require org-archive)
+
     (:bind org-mode-map
            (:locally
             "t" #'org-todo
