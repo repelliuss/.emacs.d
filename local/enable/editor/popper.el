@@ -49,7 +49,6 @@
      "~" (cons "popup" rps-keymap-popup)))
 
   (:opt popper-mode-line nil
-        ;; popper-mode-line '(:eval (propertize " POP " 'face 'mode-line-emphasis))
         popper-reference-buffers
         '(;; Emacs internals
           "\\*Messages\\*"
@@ -74,6 +73,7 @@
           comint-mode
           "\\`\\*vc-git : "           ; not *vc-dir*, which is a real UI
           "\\`magit-process: "
+          "Agent UI:.*"
           msvc-mode
           premake-mode
           agent-shell-mode)
@@ -104,6 +104,11 @@
                   (body-function . select-window))
 
                  ((and popper-display-control-p
+                       "Agent UI:.*")
+                  (display-buffer-reuse-window display-buffer-in-side-window)
+                  (side . right) (slot . 1) (window-width . 0.4) (window-height . 0.3))
+
+                 ((and popper-display-control-p
                        (derived-mode . agent-shell-mode))
                   (display-buffer-reuse-window display-buffer-in-side-window)
                   (side . right) (slot . 0) (window-width . 0.4)
@@ -129,10 +134,18 @@
                   (display-buffer-reuse-window display-buffer-in-side-window)
                   (side . bottom) (slot . -1) (window-height . 0.3)))))
 
+  (:hook-to 'compilation-mode-hook #'rps-popper-show-mode-line)
+
   (:hook-to 'rps-escape-hook #'rps-popper-close-on-escape)
 
   (:after consult
     (:append consult-buffer-sources 'rps-consult-source-popper)))
+
+(defun rps-popper-show-mode-line ()
+  "Keep the mode line in compilation-derived popups (compile, msvc,
+premake, grep): it shows process status. Other popups get none."
+  (setq-local popper-mode-line
+              '(:eval (propertize " POP " 'face 'mode-line-emphasis))))
 
 (defun rps-popper-close-on-escape ()
   "Close the latest popup on C-g. Does nothing (letting C-g do its usual

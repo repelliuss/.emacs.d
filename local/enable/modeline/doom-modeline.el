@@ -2,11 +2,11 @@
 
 (cfg-pkg doom-modeline
   (:opt doom-modeline-indent-info t
-        doom-modeline-height 28
+        doom-modeline-height 36
         doom-modeline-buffer-file-name-style 'file-name)
 
   (:after dirvish
-    (:opt dirvish-mode-line-height (- doom-modeline-height 6)))
+    (:opt dirvish-mode-line-height (- doom-modeline-height 7)))
   
   (doom-modeline-mode 1))
 

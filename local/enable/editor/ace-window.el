@@ -26,7 +26,7 @@
 							(?> rotate-windows)
                             (?< window-layout-rotate-clockwise)
                             (?? rps-aw-show-dispatch-help)))
-  (:face aw-leading-char-face (:foreground "white" :background "purple" :weight 'bold :height 3.5))
+  (:face aw-leading-char-face (:foreground "white" :background "blue" :weight 'bold :height 3.0))
   (:advice-to #'aw-split-window-vert :after #'windmove-down)
   (:advice-to #'aw-split-window-horz :after #'windmove-right)
   (:advice-to #'avy-read :around #'rps-avy-read-smart))

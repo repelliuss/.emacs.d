@@ -22,7 +22,7 @@
 
 	 (bg-tab-bar bg-main)
 	 (bg-tab-current bg-main)
-	 (bg-tab-other bg-cyan-intense)
+	 (bg-tab-other bg-cyan-subtle)
 
 	 (underline-link border)
 	 (underline-link-visited border)
@@ -83,5 +83,5 @@
 	 (bg-region bg-lavender) ; try to replace `bg-ochre' with `bg-lavender', `bg-sage'
 	 (fg-region unspecified)))
 
-  (modus-themes-select 'modus-operandi-deuteranopia))
+  (modus-themes-select 'modus-operandi-tinted))
 
