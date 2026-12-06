@@ -307,11 +307,21 @@ Ignores its arguments, so it suits abnormal hooks and advice."
 
 ;; depth 90: run after the theme or package that just reset the faces.  frame
 ;; creation matters because spacious-padding resets faces per new frame, which
-;; a daemon hits on every emacsclient connection.
+;; a daemon hits on every emacsclient connection.  `disable-theme-functions'
+;; covers `disable-theme' (e.g. `modus-themes-disable-other-themes' disabling
+;; a sibling theme), whose own face recompute never runs `enable-theme-functions'.
 (dolist (hook '(enable-theme-functions
+                disable-theme-functions
                 after-make-frame-functions
                 server-after-make-frame-hook))
   (add-hook hook #'cfg-faces-apply 90))
+
+;; `custom-theme-set-faces' with NOW (spacious-padding re-registering its own
+;; theme on every `spacious-padding-mode' re-run, e.g. from
+;; `enable-theme-functions' re-triggering it) resets faces via `face-spec-set'
+;; directly, bypassing both `enable-theme-functions' and whatever function
+;; called it — so catch it at the source instead of chasing every caller.
+(advice-add 'custom-theme-set-faces :after #'cfg-faces-apply)
 
 (cfg-define :face
   (lambda (face spec) `(cfg-face-set ',face (list ,@spec)))
