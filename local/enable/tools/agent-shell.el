@@ -164,6 +164,11 @@
     ;; Canvas images are sized to one line height; extra line spacing makes them overlap.
     (add-hook 'agent-ui-canvas-mode-hook (lambda () (setq-local line-spacing 0)))))
 
+(cfg-pkg (:elpaca agent-shell-consult
+                  :host github
+                  :repo "Gleek/agent-shell-consult")
+  (:bind rps-keymap-buffer
+         "a" #'agent-shell-consult))
 
 (defun rps-agent-shell-dot-subdir-function (subdir)
   (expand-file-name (file-name-concat ".agent-shell"
