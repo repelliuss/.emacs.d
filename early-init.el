@@ -9,3 +9,6 @@
 (enable-module :local :path (concat user-emacs-directory "local/enable/"))
 (enable :early)
 (elpaca-wait)
+
+;; TODO: lsp etc for some reason requires pdf info and if not installed or rebuilt blocks some hooks as errors
+;; TODO: lsp cpp requires clang-tools-extra23 on void linux1

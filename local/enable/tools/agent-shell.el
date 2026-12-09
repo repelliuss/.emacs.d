@@ -44,7 +44,7 @@
   ;; darwin/linux/win32 and Termux node reports `android' —
   ;; npm refuses the install outright there.
   (store-install "opencode"
-    :npm '(:name "opencode-ai")
+    :npm '(:name "opencode/cli")
     :skip '(:system android)))
 
 (cfg-pkg agent-shell
