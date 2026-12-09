@@ -32,7 +32,8 @@
   :then
   (lambda ()
     (cfg-pkg emms
-      (:opt emms-player-list (list 'emms-player-mpv))
+      (:opt emms-directory (:join-d rps-dir-cache "emms")
+            emms-player-list (list 'emms-player-mpv))
       (:advice-to #'elfeed-show-play-enclosure :before
         (defun rps-elfeed-load-emms (&rest _)
           (require 'emms-setup)

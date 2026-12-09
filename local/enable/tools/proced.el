@@ -2,10 +2,8 @@
 
 (cfg proced
   (:opt proced-enable-color-flag t)
-  (:bind rps-keymap-open
-         "P" #'proced))
+  (:bind rps-keymap-open "P" #'proced))
 
 (cfg-pkg proced-narrow
   (:after proced
-    (:bind proced-mode-map
-           "v" #'proced-narrow)))
+    (:bind proced-mode-map "v" #'proced-narrow)))

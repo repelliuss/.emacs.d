@@ -12,8 +12,7 @@
   (:font fontaine aporetic ioskeley nerd-icons font-list)
   (:program)
   (:modeline doom-modeline)
-  (:ui :except
-       (border-window))
+  (:ui)
   (:ux)
   (:editor :except
            (project))

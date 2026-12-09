@@ -2,7 +2,7 @@
 
 (cfg csharp-ts-mode
   (:after lsp-mode
-    (:hook-to 'csharp-ts-mode #'lsp-deferred #'lsp-inlay-hints-mode)))
+    (:hook-to 'csharp-ts-mode #'lsp-deferred)))
 
 (cfg-pkg sharper
   (:after csharp-mode
