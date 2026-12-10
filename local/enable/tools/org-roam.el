@@ -1,4 +1,5 @@
 ;;; org-roam.el -*- lexical-binding: t; -*-
+
 (cfg-pkg org-roam
   (:bind
     (rps-keymap-note

@@ -11,6 +11,6 @@
 
 (when rps-user-work-p
   (cfg-pkg (:require (:elpaca vc-plastic
-                            :host github
-                            :protocol ssh
-                            :repo "repelliuss/vc-plastic"))))
+                              :host github
+                              :protocol ssh
+                              :repo "repelliuss/vc-plastic"))))
