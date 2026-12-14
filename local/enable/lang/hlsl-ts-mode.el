@@ -1,12 +1,16 @@
 ;;; hlsl-ts-mode.el -*- lexical-binding: t; -*-
 
-(cfg-pkg (:elpaca lsp-shader-sense
+(cfg-pkg (:elpaca dxc-disasm
                   :host github
-                  :repo "repelliuss/lsp-shader-sense"))
+                  :repo "repelliuss/dxc-disasm")
+  (dxc-disasm-follow-mode 1)
+  (dxc-disasm-auto-refresh-mode 1))
 
 (cfg-pkg (:elpaca lsp-hlsl
                   :host github
-                  :repo "repelliuss/lsp-hlsl"))
+                  :repo "repelliuss/lsp-hlsl")
+  (:after-this
+    (:bind lsp-hlsl-mode-map "M-l ." #'lsp-hlsl-menu)))
 
 (cfg-pkg (:require (:elpaca hlsl-ts-mode
                             :host github
