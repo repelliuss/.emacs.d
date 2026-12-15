@@ -16,6 +16,6 @@
                             :host github
                             :repo "repelliuss/hlsl-ts-mode"))
   (:after lsp-mode
-    (:require lsp-shader-sense lsp-hlsl)
+    (:require lsp-shader-sense lsp-hlsl-lsp-mode)
     (:hook-to 'hlsl-ts-mode #'lsp-deferred)))
 
